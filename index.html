@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaFlow OS - Pharmacy Management System</title>
+    <!-- FontAwesome for clean modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="desktop-wrapper">
+        <div class="desktop-window">
+            
+            <!-- WINDOW TITLE BAR -->
+            <div class="title-bar">
+                <div class="title-bar-left">
+                    <i class="fa-solid fa-house-medical app-icon"></i>
+                    <span id="txt-app-title">PharmaFlow OS - Caisse & Stocks v2.4</span>
+                </div>
+                <div class="title-bar-center">
+                    <span id="txt-sync-status"><i class="fa-solid fa-cloud-arrow-up"></i> Synchronisé en cloud</span>
+                </div>
+                <div class="window-controls">
+                    <button class="win-btn minimize" title="Minimize"></button>
+                    <button class="win-btn maximize" title="Maximize"></button>
+                    <button class="win-btn close" title="Close"></button>
+                </div>
+            </div>
+
+            <div class="app-body">
+                <!-- SIDEBAR NAVIGATION -->
+                <aside class="sidebar">
+                    <div class="sidebar-top">
+                        <div class="sidebar-brand">
+                            <div class="logo-circle">Φ</div>
+                            <div class="brand-info">
+                                <h1>PharmaFlow</h1>
+                                <span>OS - Pharmacie</span>
+                            </div>
+                        </div>
+
+                        <ul class="sidebar-menu">
+                            <li class="menu-item active" data-tab="dashboard">
+                                <a>
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                    <span class="nav-text" data-tr="nav_dashboard">Tableau de bord</span>
+                                </a>
+                            </li>
+                            <li class="menu-item" data-tab="pos">
+                                <a>
+                                    <i class="fa-solid fa-cash-register"></i>
+                                    <span class="nav-text" data-tr="nav_pos">Caisse / Vente</span>
+                                </a>
+                            </li>
+                            <li class="menu-item" data-tab="inventory">
+                                <a>
+                                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                                    <span class="nav-text" data-tr="nav_inventory">Gestion Stocks</span>
+                                </a>
+                            </li>
+                            <li class="menu-item" data-tab="prescriptions">
+                                <a>
+                                    <i class="fa-solid fa-file-prescription"></i>
+                                    <span class="nav-text" data-tr="nav_prescriptions">Ordonnances</span>
+                                </a>
+                            </li>
+                            <li class="menu-item" data-tab="settings">
+                                <a>
+                                    <i class="fa-solid fa-sliders"></i>
+                                    <span class="nav-text" data-tr="nav_settings">Paramètres</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-footer">
+                        <!-- Quick control bar inside sidebar -->
+                        <div class="sidebar-controls">
+                            <button id="btn-toggle-lang" class="sidebar-btn">
+                                <i class="fa-solid fa-language"></i>
+                                <span>AR</span>
+                            </button>
+                            <button id="btn-toggle-theme" class="sidebar-btn">
+                                <i class="fa-solid fa-moon"></i>
+                                <span data-tr="btn_theme">Nuit</span>
+                            </button>
+                        </div>
+
+                        <!-- User Profile Info -->
+                        <div class="user-profile">
+                            <div class="user-avatar" id="user-avatar-initials">SM</div>
+                            <div class="user-details">
+                                <h4 id="user-display-name">S. Mohamed</h4>
+                                <p data-tr="role_pharmacist">Pharmacien Rédacteur</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- MAIN VIEWPOT AREA -->
+                <main class="main-viewport">
+                    
+                    <!-- PANEL 1: DASHBOARD -->
+                    <div class="tab-panel active" id="panel-dashboard">
+                        <div class="page-header">
+                            <div class="page-title">
+                                <h2 data-tr="dash_title">Tableau de bord</h2>
+                                <p data-tr="dash_sub">Aperçu quotidien et statistiques clés de la pharmacie</p>
+                            </div>
+                            <div class="header-actions">
+                                <button class="btn btn-secondary" id="btn-refresh-dash">
+                                    <i class="fa-solid fa-arrows-rotate"></i> <span data-tr="btn_refresh">Actualiser</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Stat Cards Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <p data-tr="stat_sales">Ventes d'aujourd'hui</p>
+                                    <div class="stat-value" id="stat-sales-val">48,250 MRO</div>
+                                    <div class="stat-indicator up">
+                                        <i class="fa-solid fa-arrow-trend-up"></i> +12%
+                                    </div>
+                                </div>
+                                <div class="stat-icon success">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <p data-tr="stat_transactions">Transactions</p>
+                                    <div class="stat-value" id="stat-tx-val">124</div>
+                                    <div class="stat-indicator up">
+                                        <i class="fa-solid fa-arrow-trend-up"></i> +8%
+                                    </div>
+                                </div>
+                                <div class="stat-icon primary">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <p data-tr="stat_low_stock">Alertes de Stock</p>
+                                    <div class="stat-value" id="stat-stock-val">8</div>
+                                    <div class="stat-indicator warning">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> <span data-tr="lbl_critical">Critique</span>
+                                    </div>
+                                </div>
+                                <div class="stat-icon warning">
+                                    <i class="fa-solid fa-box-open"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <p data-tr="stat_prescriptions">Ordonnances à traiter</p>
+                                    <div class="stat-value" id="stat-rx-val">5</div>
+                                    <div class="stat-indicator info">
+                                        <i class="fa-solid fa-clock"></i> <span data-tr="lbl_pending">En attente</span>
+                                    </div>
+                                </div>
+                                <div class="stat-icon danger">
+                                    <i class="fa-solid fa-receipt"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Graphical Chart & Recent Activity -->
+                        <div class="dashboard-row">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 data-tr="chart_title">Flux de Ventes (7 derniers jours)</h3>
+                                    <span class="status-badge info" data-tr="lbl_weekly">Hebdomadaire</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" id="dashboard-chart">
+                                        <!-- Will render bar graphs dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 data-tr="recent_activity">Activité Récente</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="activity-list" id="activity-feed">
+                                        <!-- Recent logs will render here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Sales Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 data-tr="recent_sales">Transactions Récentes</h3>
+                                <button class="btn btn-secondary btn-icon-only" id="btn-export-sales"><i class="fa-solid fa-download"></i></button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-tr="th_tx_id">ID</th>
+                                            <th data-tr="th_client">Client / Patient</th>
+                                            <th data-tr="th_time">Heure</th>
+                                            <th data-tr="th_items">Articles</th>
+                                            <th data-tr="th_total">Total</th>
+                                            <th data-tr="th_insurance">Couverture Assur.</th>
+                                            <th data-tr="th_status">Statut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-sales-tbody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL 2: POS REGISTER (CAISSE) -->
+                    <div class="tab-panel" id="panel-pos">
+                        <div class="pos-layout">
+                            
+                            <!-- Product Catalog Grid -->
+                            <div class="pos-catalog">
+                                <div class="page-header">
+                                    <div class="page-title">
+                                        <h2 data-tr="pos_title">Caisse / Vente</h2>
+                                        <p data-tr="pos_sub">Scannez des articles ou sélectionnez-les ci-dessous</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="header-actions" style="margin-bottom: 8px;">
+                                    <div class="search-wrapper">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <input type="text" class="input-field" id="pos-search-input" placeholder="Rechercher médicament..." data-tr-placeholder="search_placeholder">
+                                    </div>
+                                    <button class="btn btn-secondary" id="btn-simulate-barcode">
+                                        <i class="fa-solid fa-barcode"></i> <span data-tr="btn_barcode">Simuler Scan</span>
+                                    </button>
+                                </div>
+
+                                <div class="category-tabs" id="category-tabs-container">
+                                    <!-- Render categories -->
+                                </div>
+
+                                <div class="product-grid" id="product-catalog-grid">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Cart and Billings -->
+                            <div class="pos-sidebar card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-basket-shopping"></i> <span data-tr="cart_title">Panier de Vente</span></h3>
+                                    <button class="btn btn-secondary btn-icon-only" id="btn-clear-cart" style="color: var(--danger);" title="Vider le panier">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="card-body cart-container">
+                                    <!-- Cart list items -->
+                                    <div class="cart-list" id="cart-items-list">
+                                        <!-- Items populate here -->
+                                        <div style="text-align: center; color: var(--text-muted); padding: 40px 0;" id="cart-empty-state">
+                                            <i class="fa-solid fa-cart-arrow-down" style="font-size: 36px; margin-bottom: 12px; display: block;"></i>
+                                            <span data-tr="cart_empty">Le panier est vide</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Summary & Checkout actions -->
+                                    <div class="cart-summary">
+                                        <!-- Insurance details -->
+                                        <div class="insurance-selector">
+                                            <div>
+                                                <i class="fa-solid fa-shield-halved"></i> 
+                                                <span data-tr="lbl_insurance">Tiers Payant (Assurance)</span>
+                                            </div>
+                                            <select id="select-insurance-type">
+                                                <option value="none" data-tr="ins_none">Aucune (0%)</option>
+                                                <option value="cnas" data-tr="ins_cnas">CNAS / CASNOS (80%)</option>
+                                                <option value="mutual" data-tr="ins_mutual">Mutuelle Militaire (100%)</option>
+                                                <option value="chiya" data-tr="ins_chiya">Carte Chifa (100% Chronique)</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="summary-row">
+                                            <span data-tr="lbl_subtotal">Sous-total</span>
+                                            <span id="cart-subtotal">0.00 MRO</span>
+                                        </div>
+                                        <div class="summary-row insurance-accent">
+                                            <span data-tr="lbl_insurance_ded">Déduction Assurance</span>
+                                            <span id="cart-insurance-discount">-0.00 MRO</span>
+                                        </div>
+                                        <div class="summary-row">
+                                            <span data-tr="lbl_tax">TVA (7%)</span>
+                                            <span id="cart-tax">0.00 MRO</span>
+                                        </div>
+                                        <div class="summary-row total">
+                                            <span data-tr="lbl_total_pay">Net à Payer</span>
+                                            <span id="cart-total">0.00 MRO</span>
+                                        </div>
+
+                                        <div class="cart-actions">
+                                            <button class="btn btn-secondary" id="btn-cart-prescription">
+                                                <i class="fa-solid fa-file-prescription"></i> <span data-tr="btn_load_rx">Charger Rx</span>
+                                            </button>
+                                            <button class="btn btn-primary" id="btn-checkout-pay">
+                                                <i class="fa-solid fa-check"></i> <span data-tr="btn_pay_print">Enregistrer & Imprimer</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- PANEL 3: INVENTORY (STOCKS) -->
+                    <div class="tab-panel" id="panel-inventory">
+                        <div class="page-header">
+                            <div class="page-title">
+                                <h2 data-tr="stock_title">Gestion des Stocks</h2>
+                                <p data-tr="stock_sub">Suivi des quantités, des dates de péremption et des emplacements</p>
+                            </div>
+                            <div class="header-actions">
+                                <button class="btn btn-secondary" id="btn-filter-low-stock">
+                                    <i class="fa-solid fa-filter-circle-xmark"></i> <span data-tr="btn_filter_low">Stock faible</span>
+                                </button>
+                                <button class="btn btn-primary" id="btn-open-add-med">
+                                    <i class="fa-solid fa-plus"></i> <span data-tr="btn_add_med">Ajouter Médicament</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filters bar -->
+                        <div class="card" style="padding: 14px 20px; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px;">
+                            <div class="search-wrapper" style="width: 100%; max-width: 400px;">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" class="input-field" id="stock-search-input" placeholder="Chercher par nom, molécule ou code..." data-tr-placeholder="stock_search_placeholder">
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <select class="input-field" style="width: 150px; padding: 10px;" id="stock-filter-category">
+                                    <option value="all" data-tr="opt_all_categories">Toutes catégories</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Stock Table -->
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-tr="th_med_name">Médicament / Molécule</th>
+                                            <th data-tr="th_category">Catégorie</th>
+                                            <th data-tr="th_price">Prix Public</th>
+                                            <th data-tr="th_qty">Stock Restant</th>
+                                            <th data-tr="th_expiry">Péremption</th>
+                                            <th data-tr="th_location">Rayon</th>
+                                            <th data-tr="th_actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-table-body">
+                                        <!-- Dynamically filled -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL 4: PRESCRIPTIONS (ORDONNANCES) -->
+                    <div class="tab-panel" id="panel-prescriptions">
+                        <div class="page-header">
+                            <div class="page-title">
+                                <h2 data-tr="rx_title">Traitement des Ordonnances</h2>
+                                <p data-tr="rx_sub">Gestion de la file d'attente des ordonnances numériques de la clinique</p>
+                            </div>
+                        </div>
+
+                        <div class="prescriptions-layout">
+                            
+                            <!-- List queue of prescriptions -->
+                            <div class="prescription-list-wrapper" id="prescription-queue-list">
+                                <!-- Dynamically filled -->
+                            </div>
+
+                            <!-- Digital prescription preview -->
+                            <div class="prescription-details-view card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-file-medical"></i> <span data-tr="rx_details_title">Visualisation de l'ordonnance</span></h3>
+                                    <span class="status-badge warning" id="rx-detail-status-badge">En attente</span>
+                                </div>
+                                <div class="card-body" style="background: var(--bg-window); padding: 16px;">
+                                    
+                                    <!-- Doctor sheet paper -->
+                                    <div class="prescription-digital-sheet">
+                                        <div class="rx-doc-header">
+                                            <div class="rx-doc-details">
+                                                <h3 id="rx-doctor-name">Dr. Aissaoui Rachid</h3>
+                                                <p data-tr="rx_doc_sub">Spécialiste en Cardiologie & Médecine Interne</p>
+                                                <p>Clinique Al Shifa, Alger</p>
+                                            </div>
+                                            <div class="rx-date">
+                                                <div id="rx-date-val">Alger, 07/06/2026</div>
+                                                <div>Ordonnance N°: <span id="rx-number-val">RX-9942</span></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="rx-patient-info">
+                                            <strong>Patient:</strong> <span id="rx-patient-name">Benmansour Omar</span> &nbsp;|&nbsp; 
+                                            <strong>Age:</strong> <span id="rx-patient-age">54 Ans</span>
+                                        </div>
+
+                                        <div class="rx-symbol">Rx</div>
+
+                                        <ul class="rx-meds-list" id="rx-meds-lines">
+                                            <!-- Dynamically filled Rx prescription items -->
+                                        </ul>
+
+                                        <div class="rx-stamp">
+                                            <span class="rx-stamp-text">Dr. Aissaoui R</span>
+                                            <span>Clinique Shifa</span>
+                                            <span>SIGNÉ</span>
+                                        </div>
+                                    </div>
+
+                                    <div style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px;">
+                                        <button class="btn btn-secondary" id="btn-cancel-rx">
+                                            <i class="fa-solid fa-xmark"></i> <span data-tr="btn_reject">Rejeter / Annuler</span>
+                                        </button>
+                                        <button class="btn btn-primary" id="btn-dispense-rx">
+                                            <i class="fa-solid fa-cart-flatbed-suitcase"></i> <span data-tr="btn_dispense">Servir à la caisse</span>
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- PANEL 5: SETTINGS (PARAMÈTRES) -->
+                    <div class="tab-panel" id="panel-settings">
+                        <div class="page-header">
+                            <div class="page-title">
+                                <h2 data-tr="settings_title">Configuration Générale</h2>
+                                <p data-tr="settings_sub">Ajustements système, localisation et préférences d'impression</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-grid">
+                            
+                            <!-- Application preferences -->
+                            <div class="settings-group">
+                                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--primary);">System Preferences</h3>
+                                
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h4 data-tr="set_lang">Langue de l'interface (Interface Language)</h4>
+                                        <p data-tr="set_lang_sub">Changer entre le Français et l'Arabe (تغيير لغة التطبيق)</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select id="select-lang-input">
+                                            <option value="fr">Français (LTR)</option>
+                                            <option value="ar">العربية (RTL)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h4 data-tr="set_theme">Mode Sombre / Thème</h4>
+                                        <p data-tr="set_theme_sub">Activer ou désactiver le mode nuit visuel</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" id="checkbox-darkmode">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h4 data-tr="set_audio">Signaux Sonores (Bips POS)</h4>
+                                        <p data-tr="set_audio_sub">Bip audio lors de la simulation de scan de code barre</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <label class="switch">
+                                            <input type="checkbox" id="checkbox-sound" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hardware integrations / details -->
+                            <div class="settings-group">
+                                <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--primary);">Périphériques & Matériel</h3>
+                                
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h4 data-tr="set_printer">Imprimante Ticket</h4>
+                                        <p data-tr="set_printer_sub">Sélectionner l'imprimante thermique POS active</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <select>
+                                            <option>Epson TM-T88VI (USB-001)</option>
+                                            <option>Xprinter XP-58II (LPT1)</option>
+                                            <option>Microsoft Print to PDF</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <h4 data-tr="set_pharma_name">Nom de la Pharmacie</h4>
+                                        <p data-tr="set_pharma_name_sub">Nom imprimé sur l'en-tête du ticket de caisse</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <input type="text" value="Pharmacie Centrale Shifa" class="input-field" style="width: 180px; padding: 6px 10px;">
+                                    </div>
+                                </div>
+
+                                <div class="setting-row" style="background: rgba(16, 185, 129, 0.05);">
+                                    <div class="setting-info">
+                                        <h4 data-tr="set_status">Statut de la base de données</h4>
+                                        <p style="color: var(--success); font-weight: 600;" data-tr="set_status_sub">Connecté au serveur local (MySQL 8.0)</p>
+                                    </div>
+                                    <div class="setting-control">
+                                        <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 18px;"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+
+            <!-- WINDOW STATUS BAR -->
+            <footer class="status-bar">
+                <div class="status-left">
+                    <span><span class="status-indicator-dot"></span> <span id="txt-status-db" data-tr="status_db">Base de données: Connecté</span></span>
+                    <span>|</span>
+                    <span id="txt-status-operator">Session: S. Mohamed (Pharmacien)</span>
+                </div>
+                                <div class="status-center">
+                    <span>Developed by <strong>sidimedejiwen</strong></span>
+                </div>
+                <div class="status-right">
+                    <span id="txt-status-terminal">Caisse N°: 02</span>
+                    <span>|</span>
+                    <span id="txt-status-time">07 Juin 2026 - 19:30</span>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- MODAL 1: CHECKOUT RECEIPT MOCK -->
+    <div class="modal-overlay" id="checkout-receipt-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-tr="receipt_header">Impression du ticket de caisse</h3>
+                <button class="qty-btn" id="btn-close-receipt-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Paper Invoice simulated -->
+                <div class="receipt-sheet" id="receipt-paper-view">
+                    <!-- Javascript will fill this in -->
+                </div>
+                <div class="receipt-actions">
+                    <button class="btn btn-secondary" style="flex: 1;" id="btn-modal-cancel">
+                        <i class="fa-solid fa-xmark"></i> <span data-tr="btn_close">Fermer</span>
+                    </button>
+                    <button class="btn btn-primary" style="flex: 1.5;" id="btn-modal-print-ok">
+                        <i class="fa-solid fa-print"></i> <span data-tr="btn_simulate_print">Imprimer Ticket</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADD INVENTORY MEDICINE -->
+    <div class="modal-overlay" id="add-medicine-modal">
+        <div class="modal-content add-modal-content">
+            <div class="modal-header">
+                <h3 data-tr="add_med_title">Ajouter un nouveau médicament</h3>
+                <button class="qty-btn" id="btn-close-add-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-medicine-form" class="form-grid" onsubmit="event.preventDefault();">
+                    <div class="form-group full-width">
+                        <label for="med-name-input" data-tr="lbl_form_name">Nom commercial / Molécule</label>
+                        <input type="text" id="med-name-input" required placeholder="e.g. Paracétamol Saidal 500mg">
+                    </div>
+                    <div class="form-group">
+                        <label for="med-category-input" data-tr="lbl_form_category">Catégorie thérapeutique</label>
+                        <select id="med-category-input">
+                            <!-- Dynamic options -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="med-price-input" data-tr="lbl_form_price">Prix public (MRO)</label>
+                        <input type="number" step="0.01" id="med-price-input" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="med-qty-input" data-tr="lbl_form_qty">Stock initial</label>
+                        <input type="number" id="med-qty-input" required placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="med-expiry-input" data-tr="lbl_form_expiry">Date de péremption</label>
+                        <input type="date" id="med-expiry-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="med-location-input" data-tr="lbl_form_location">Emplacement (Rayon)</label>
+                        <input type="text" id="med-location-input" required placeholder="e.g. Rayon A-4">
+                    </div>
+                    <div class="form-group">
+                        <label for="med-barcode-input" data-tr="lbl_form_barcode">Code-barre (EAN)</label>
+                        <input type="text" id="med-barcode-input" required placeholder="e.g. 6131234567890">
+                    </div>
+                    <div class="form-group full-width" style="flex-direction: row; justify-content: flex-end; gap: 8px; margin-top: 12px;">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-add-med" data-tr="btn_cancel">Annuler</button>
+                        <button type="submit" class="btn btn-primary" id="btn-save-new-med" data-tr="btn_add">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive script logic -->
+    <script src="app.js"></script>
+</body>
+</html>
